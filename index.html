@@ -116,7 +116,82 @@
 
         <section id="education" class="py-5">
             <div class="container">
-                <h2>Education</h2>
+                <h2 class="mb-4">Education</h2>
+
+                <!-- Degree card -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                            <div>
+                                <h3 class="h5 mb-1">BSc (Hons) Computing with Software Development</h3>
+                                <p class="text-secondary mb-0">TU Dublin · 2022 – 2027</p>
+                            </div>
+                            <span class="badge text-bg-primary fs-6">GPA 3.1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion -->
+                <div class="accordion" id="educationAccordion">
+
+                    <!-- Item 1: modules -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#modulesPanel" aria-expanded="true" aria-controls="modulesPanel">
+                                Selected modules &amp; grades
+                            </button>
+                        </h3>
+                        <div id="modulesPanel" class="accordion-collapse collapse show"
+                            data-bs-parent="#educationAccordion">
+                            <div class="accordion-body">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Module</th>
+                                            <th scope="col" class="text-end">Grade</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Operating Systems</td>
+                                            <td class="text-end"><span class="badge text-bg-success">A</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Big Data Technologies</td>
+                                            <td class="text-end"><span class="badge text-bg-success">B+</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Cloud Services &amp; Distributed Computing</td>
+                                            <td class="text-end"><span class="badge text-bg-secondary">B</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Sustainable Data Structures &amp; Algorithms</td>
+                                            <td class="text-end"><span class="badge text-bg-secondary">B</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#finalYearPanel" aria-expanded="false" aria-controls="finalYearPanel">
+                                Final year (in progress)
+                            </button>
+                        </h3>
+                        <div id="finalYearPanel" class="accordion-collapse collapse"
+                            data-bs-parent="#educationAccordion">
+                            <div class="accordion-body">
+                                Currently completing my final-year project, <strong>FX Compare</strong>,
+                                supervised by Bank of America. Final results due 2027.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
             </div>
         </section>
 
