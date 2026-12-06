@@ -195,9 +195,25 @@
             </div>
         </section>
 
-        <section id="projects" class="py-5">
+        <section id="projects" class="py-5 bg-body-tertiary">
             <div class="container">
-                <h2>Projects</h2>
+                <h2 class="mb-2">Projects</h2>
+                <p class="text-secondary mb-4">Filter by year to see how my work has developed.</p>
+
+                <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+                    <div class="btn-group flex-wrap" role="group" aria-label="Filter projects by year">
+                        <button type="button" class="btn btn-primary" data-year="all" aria-pressed="true">All</button>
+                        <button type="button" class="btn btn-outline-primary" data-year="4" aria-pressed="false">4th
+                            year</button>
+                        <button type="button" class="btn btn-outline-primary" data-year="3" aria-pressed="false">3rd
+                            year</button>
+                        <button type="button" class="btn btn-outline-primary" data-year="2" aria-pressed="false">2nd
+                            year</button>
+                    </div>
+                    <p id="projectCount" class="mb-0 text-secondary" role="status" aria-live="polite"></p>
+                </div>
+
+                <div class="row g-4" id="projectGrid"></div>
             </div>
         </section>
 
