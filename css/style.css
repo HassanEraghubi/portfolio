@@ -1,3 +1,26 @@
 html {
   scroll-padding-top: 70px;
 }
+
+/* Experience timeline */
+.timeline {
+  border-left: 3px solid var(--bs-primary);
+  margin-left: 0.5rem;
+  padding-left: 1.5rem;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.5rem - 9px);
+  top: 0.4rem;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--bs-primary);
+  border: 3px solid var(--bs-body-bg);
+}
