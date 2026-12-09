@@ -7,10 +7,12 @@
     <meta name="description"
         content="Portfolio of Hassan Huss, Computing with Software Development student at TU Dublin.">
     <title>Hassan Huss | Software Developer</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
-    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
     <script defer src="js/script.js"></script>
 </head>
 
@@ -384,7 +386,122 @@
 
         <section id="contact" class="py-5">
             <div class="container">
-                <h2>Contact</h2>
+                <h2 class="mb-2">Contact</h2>
+                <p class="text-secondary mb-4">Open to graduate software roles. The quickest way to reach me is email.
+                </p>
+
+                <div class="row g-5">
+
+                    <!-- Contact details -->
+                    <aside class="col-lg-5">
+                        <ul class="list-group shadow-sm mb-3">
+                            <li class="list-group-item d-flex align-items-center gap-3">
+                                <i class="bi bi-envelope fs-4 text-primary" aria-hidden="true"></i>
+                                <div>
+                                    <div class="small text-secondary">Email</div>
+                                    <a href="mailto:hassanhuss25@gmail.com">hassanhuss25@gmail.com</a>
+                                </div>
+                            </li>
+                            <li class="list-group-item d-flex align-items-center gap-3">
+                                <i class="bi bi-linkedin fs-4 text-primary" aria-hidden="true"></i>
+                                <div>
+                                    <div class="small text-secondary">LinkedIn</div>
+                                    <a href="https://www.linkedin.com/in/hassanhusstud/" target="_blank"
+                                        rel="noopener">linkedin.com/in/hassanhusstud</a>
+                                </div>
+                            </li>
+                            <li class="list-group-item d-flex align-items-center gap-3">
+                                <i class="bi bi-github fs-4 text-primary" aria-hidden="true"></i>
+                                <div>
+                                    <div class="small text-secondary">GitHub</div>
+                                    <a href="https://github.com/HassanEraghubi" target="_blank"
+                                        rel="noopener">github.com/HassanEraghubi</a>
+                                </div>
+                            </li>
+                            <li class="list-group-item d-flex align-items-center gap-3">
+                                <i class="bi bi-geo-alt fs-4 text-primary" aria-hidden="true"></i>
+                                <div>
+                                    <div class="small text-secondary">Location</div>
+                                    Dublin, Ireland
+                                </div>
+                            </li>
+                        </ul>
+
+                        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal"
+                            data-bs-target="#contactModal">
+                            <i class="bi bi-person-vcard me-2" aria-hidden="true"></i>Open contact card
+                        </button>
+                    </aside>
+
+                    <!-- Form -->
+                    <div class="col-lg-7">
+                        <div class="card shadow-sm">
+                            <div class="card-body p-4">
+                                <h3 class="h5 mb-1">Send a message</h3>
+                                <p class="small text-secondary mb-4">Fields marked <span class="text-danger">*</span>
+                                    are required.</p>
+
+                                <form id="contactForm" novalidate>
+                                    <div class="row g-3">
+
+                                        <div class="col-md-6">
+                                            <label for="fullName" class="form-label">Full name <span class="text-danger"
+                                                    aria-hidden="true">*</span></label>
+                                            <input type="text" class="form-control" id="fullName" name="fullName"
+                                                autocomplete="name" minlength="2" required>
+                                            <div class="invalid-feedback">Please enter your name (at least 2
+                                                characters).</div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="email" class="form-label">Email <span class="text-danger"
+                                                    aria-hidden="true">*</span></label>
+                                            <input type="email" class="form-control" id="email" name="email"
+                                                autocomplete="email" placeholder="name@example.com" required>
+                                            <div class="invalid-feedback">Please enter a valid email, e.g.
+                                                name@example.com.</div>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label for="subject" class="form-label">What's it about? <span
+                                                    class="text-danger" aria-hidden="true">*</span></label>
+                                            <select class="form-select" id="subject" name="subject" required>
+                                                <option value="" selected disabled>Choose a topic...</option>
+                                                <option>Job opportunity</option>
+                                                <option>Project question</option>
+                                                <option>Something else</option>
+                                            </select>
+                                            <div class="invalid-feedback">Please choose a topic.</div>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label for="message" class="form-label">Message <span class="text-danger"
+                                                    aria-hidden="true">*</span></label>
+                                            <textarea class="form-control" id="message" name="message" rows="5"
+                                                minlength="20" maxlength="500" required
+                                                aria-describedby="charCount"></textarea>
+                                            <div class="d-flex justify-content-between">
+                                                <div class="invalid-feedback">Please write at least 20 characters.</div>
+                                                <small id="charCount" class="text-secondary ms-auto mt-1">0 /
+                                                    500</small>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">Send
+                                                message</button>
+                                        </div>
+
+                                    </div>
+                                </form>
+
+                                <div id="formSuccess" class="alert alert-success d-none mt-4 mb-0" role="status"
+                                    tabindex="-1"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
             </div>
         </section>
 
@@ -402,6 +519,40 @@
             <p>&copy; 2026 Hassan Huss</p>
         </div>
     </footer>
+
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="contactModalTitle">Hassan Huss – Contact card</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-unstyled mb-0">
+                        <li class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                            <span><i class="bi bi-envelope text-primary me-2" aria-hidden="true"></i><a
+                                    href="mailto:hassanhuss25@gmail.com">hassanhuss25@gmail.com</a></span>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="copyEmail">
+                                <i class="bi bi-clipboard me-1" aria-hidden="true"></i>Copy
+                            </button>
+                        </li>
+                        <li class="mb-3"><i class="bi bi-linkedin text-primary me-2" aria-hidden="true"></i><a
+                                href="https://www.linkedin.com/in/hassanhusstud/" target="_blank"
+                                rel="noopener">linkedin.com/in/hassanhusstud</a></li>
+                        <li class="mb-3"><i class="bi bi-github text-primary me-2" aria-hidden="true"></i><a
+                                href="https://github.com/HassanEraghubi" target="_blank"
+                                rel="noopener">github.com/HassanEraghubi</a></li>
+                        <li><i class="bi bi-geo-alt text-primary me-2" aria-hidden="true"></i>Dublin, Ireland · Open to
+                            graduate roles</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                    <a class="btn btn-primary" href="mailto:hassanhuss25@gmail.com">Email me</a>
+                </div>
+            </div>
+        </div>
+    </div>
 
 </body>
 
