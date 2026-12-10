@@ -84,6 +84,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   renderProjects("all"); // show everything on load
 
+    // Keep the footer year current
+  document.getElementById("year").textContent = new Date().getFullYear();
+
 
   // ---------- Contact form (JS feature #2) ----------
   const form = document.getElementById("contactForm");
