@@ -38,12 +38,23 @@ document.addEventListener("DOMContentLoaded", function () {
   const grid = document.getElementById("projectGrid");
   const count = document.getElementById("projectCount");
   const buttons = document.querySelectorAll("[data-year]");
+  const searchBox = document.getElementById("projectSearch");
+  const noProjects = document.getElementById("noProjects");
+  const noProjectsTerm = document.getElementById("noProjectsTerm");
+  const clearBtn = document.getElementById("clearFilters");
 
-  // Build the cards for the chosen year
-  function renderProjects(year) {
-    const list = year === "all"
-      ? projects
-      : projects.filter(p => p.year === Number(year));
+  let currentYear = "all";
+
+  // Build the cards that match BOTH the year filter and the search
+  function renderProjects() {
+    // Forgiving format: ignore capitals and extra spaces
+    const query = searchBox.value.trim().toLowerCase();
+
+    const list = projects.filter(p => {
+      const matchesYear = currentYear === "all" || p.year === Number(currentYear);
+      const searchText = [p.title, p.type, p.description, ...p.tech].join(" ").toLowerCase();
+      return matchesYear && searchText.includes(query);
+    });
 
     grid.innerHTML = list.map(p => `
       <div class="col-md-6">
@@ -59,32 +70,45 @@ document.addEventListener("DOMContentLoaded", function () {
               ${p.tech.map(t => `<span class="badge rounded-pill text-bg-secondary">${t}</span>`).join("")}
             </div>
             ${p.link
-        ? `<a class="btn btn-outline-primary mt-auto align-self-start" href="${p.link}" target="_blank" rel="noopener">View live site</a>`
-        : `<p class="text-secondary small mt-auto mb-0">No public link</p>`}
+              ? `<a class="btn btn-outline-primary mt-auto align-self-start" href="${p.link}" target="_blank" rel="noopener">View live site</a>`
+              : `<p class="text-secondary small mt-auto mb-0">No public link</p>`}
           </div>
         </article>
       </div>
     `).join("");
 
     count.textContent = `Showing ${list.length} of ${projects.length} projects`;
+
+    // Empty state: only shown when nothing matches
+    noProjects.classList.toggle("d-none", list.length > 0);
+    noProjectsTerm.textContent = searchBox.value.trim();
   }
 
-  // Filter buttons
-  buttons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      buttons.forEach(b => {
-        b.classList.replace("btn-primary", "btn-outline-primary");
-        b.setAttribute("aria-pressed", "false");
-      });
-      button.classList.replace("btn-outline-primary", "btn-primary");
-      button.setAttribute("aria-pressed", "true");
-      renderProjects(button.dataset.year);
+  // Change the year filter and update the button styles
+  function setYear(year) {
+    currentYear = year;
+    buttons.forEach(b => {
+      const active = b.dataset.year === year;
+      b.classList.toggle("btn-primary", active);
+      b.classList.toggle("btn-outline-primary", !active);
+      b.setAttribute("aria-pressed", active);
     });
+    renderProjects();
+  }
+
+  buttons.forEach(b => b.addEventListener("click", () => setYear(b.dataset.year)));
+  searchBox.addEventListener("input", renderProjects);   // updates as you type
+
+  // Reset button in the empty state
+  clearBtn.addEventListener("click", function () {
+    searchBox.value = "";
+    setYear("all");
+    searchBox.focus();
   });
 
-  renderProjects("all"); // show everything on load
+  renderProjects(); // show everything on load
 
-    // Keep the footer year current
+  // Keep the footer year current
   document.getElementById("year").textContent = new Date().getFullYear();
 
 

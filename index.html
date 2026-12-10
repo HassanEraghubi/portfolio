@@ -211,10 +211,23 @@
                         <button type="button" class="btn btn-outline-primary" data-year="2" aria-pressed="false">2nd
                             year</button>
                     </div>
+                    <div class="input-group project-search">
+                        <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                        <label for="projectSearch" class="visually-hidden">Search projects</label>
+                        <input type="search" class="form-control" id="projectSearch"
+                            placeholder="Search, e.g. python, azure" autocomplete="off">
+                    </div>
                     <p id="projectCount" class="mb-0 text-secondary" role="status" aria-live="polite"></p>
                 </div>
 
                 <div class="row g-4" id="projectGrid"></div>
+
+                <div id="noProjects" class="text-center py-5 d-none">
+                    <i class="bi bi-search fs-1 text-secondary" aria-hidden="true"></i>
+                    <p class="lead mt-3 mb-1">No projects match "<span id="noProjectsTerm"></span>"</p>
+                    <p class="text-secondary">Try a technology like Python, C# or Azure, or show everything.</p>
+                    <button type="button" class="btn btn-primary" id="clearFilters">Show all projects</button>
+                </div>
             </div>
         </section>
 

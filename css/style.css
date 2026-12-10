@@ -40,3 +40,7 @@ html {
   .hobby-card { transition: none; }
   .hobby-card:hover { transform: none; }
 }
+/* Project search box */
+.project-search {
+  max-width: 320px;
+}
