@@ -24,3 +24,19 @@ html {
   background: var(--bs-primary);
   border: 3px solid var(--bs-body-bg);
 }
+
+/* Hobby cards lift slightly with hover */
+.hobby-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hobby-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--bs-box-shadow) !important;
+}
+
+/* Respect users who turn off animations in their OS settings */
+@media (prefers-reduced-motion: reduce) {
+  .hobby-card { transition: none; }
+  .hobby-card:hover { transform: none; }
+}

@@ -83,84 +83,85 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   renderProjects("all"); // show everything on load
-});
 
-// ---------- Contact form (JS feature #2) ----------
-const form = document.getElementById("contactForm");
-const fields = form.querySelectorAll("input, select, textarea");
-const message = document.getElementById("message");
-const charCount = document.getElementById("charCount");
-const success = document.getElementById("formSuccess");
-const submitBtn = document.getElementById("submitBtn");
 
-// Show valid/invalid styling on one field
-function checkField(field) {
-  const ok = field.checkValidity();
-  field.classList.toggle("is-invalid", !ok);
-  field.classList.toggle("is-valid", ok);
-  return ok;
-}
+  // ---------- Contact form (JS feature #2) ----------
+  const form = document.getElementById("contactForm");
+  const fields = form.querySelectorAll("input, select, textarea");
+  const message = document.getElementById("message");
+  const charCount = document.getElementById("charCount");
+  const success = document.getElementById("formSuccess");
+  const submitBtn = document.getElementById("submitBtn");
 
-fields.forEach(function (field) {
-  // Validate when the user leaves a field they've typed in (not while typing)
-  field.addEventListener("blur", function () {
-    if (field.value !== "") checkField(field);
-  });
-  // Once a field is marked invalid, clear the error as soon as it's fixed
-  field.addEventListener("input", function () {
-    if (field.classList.contains("is-invalid")) checkField(field);
-  });
-});
-
-// Live character counter
-message.addEventListener("input", function () {
-  charCount.textContent = `${message.value.length} / 500`;
-});
-
-form.addEventListener("submit", function (event) {
-  event.preventDefault();          // stop the page reloading
-  success.classList.add("d-none");
-
-  // Check every field, remember the first bad one
-  let firstInvalid = null;
-  fields.forEach(function (field) {
-    if (!checkField(field) && !firstInvalid) firstInvalid = field;
-  });
-  if (firstInvalid) {
-    firstInvalid.focus();          // take the user straight to the problem
-    return;
+  // Show valid/invalid styling on one field
+  function checkField(field) {
+    const ok = field.checkValidity();
+    field.classList.toggle("is-invalid", !ok);
+    field.classList.toggle("is-valid", ok);
+    return ok;
   }
 
-  // Loading state: disable the button so it can't be double-clicked
-  submitBtn.disabled = true;
-  submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Sending...';
+  fields.forEach(function (field) {
+    // Validate when the user leaves a field they've typed in (not while typing)
+    field.addEventListener("blur", function () {
+      if (field.value !== "") checkField(field);
+    });
+    // Once a field is marked invalid, clear the error as soon as it's fixed
+    field.addEventListener("input", function () {
+      if (field.classList.contains("is-invalid")) checkField(field);
+    });
+  });
 
-  // Simulated delay – a real site would send the data to a server here
-  setTimeout(function () {
-    const data = new FormData(form);
-    const firstName = String(data.get("fullName")).trim().split(" ")[0];
-    const subject = data.get("subject");
+  // Live character counter
+  message.addEventListener("input", function () {
+    charCount.textContent = `${message.value.length} / 500`;
+  });
 
-    success.textContent = `Thanks, ${firstName}! Your message about "${subject}" passed all checks. ` +
-      `This is a demo form so nothing was actually sent. Please email me at hassanhuss25@gmail.com and I'll reply within 2 working days.`;
-    success.classList.remove("d-none");
-    success.focus();
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();          // stop the page reloading
+    success.classList.add("d-none");
 
-    form.reset();
-    fields.forEach(f => f.classList.remove("is-valid", "is-invalid"));
-    charCount.textContent = "0 / 500";
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Send message";
-  }, 1000);
-});
+    // Check every field, remember the first bad one
+    let firstInvalid = null;
+    fields.forEach(function (field) {
+      if (!checkField(field) && !firstInvalid) firstInvalid = field;
+    });
+    if (firstInvalid) {
+      firstInvalid.focus();          // take the user straight to the problem
+      return;
+    }
 
-// ---------- Copy email button in the modal ----------
-const copyBtn = document.getElementById("copyEmail");
-copyBtn.addEventListener("click", function () {
-  navigator.clipboard.writeText("hassanhuss25@gmail.com").then(function () {
-    copyBtn.textContent = "Copied!";
+    // Loading state: disable the button so it can't be double-clicked
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Sending...';
+
+    // Simulated delay – a real site would send the data to a server here
     setTimeout(function () {
-      copyBtn.innerHTML = '<i class="bi bi-clipboard me-1" aria-hidden="true"></i>Copy';
-    }, 2000);
+      const data = new FormData(form);
+      const firstName = String(data.get("fullName")).trim().split(" ")[0];
+      const subject = data.get("subject");
+
+      success.textContent = `Thanks, ${firstName}! Your message about "${subject}" passed all checks. ` +
+        `This is a demo form so nothing was actually sent. Please email me at hassanhuss25@gmail.com and I'll reply within 2 working days.`;
+      success.classList.remove("d-none");
+      success.focus();
+
+      form.reset();
+      fields.forEach(f => f.classList.remove("is-valid", "is-invalid"));
+      charCount.textContent = "0 / 500";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Send message";
+    }, 1000);
+  });
+
+  // ---------- Copy email button in the modal ----------
+  const copyBtn = document.getElementById("copyEmail");
+  copyBtn.addEventListener("click", function () {
+    navigator.clipboard.writeText("hassanhuss25@gmail.com").then(function () {
+      copyBtn.textContent = "Copied!";
+      setTimeout(function () {
+        copyBtn.innerHTML = '<i class="bi bi-clipboard me-1" aria-hidden="true"></i>Copy';
+      }, 2000);
+    });
   });
 });
