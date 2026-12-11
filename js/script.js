@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <div class="card-body d-flex flex-column">
             <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
               <span class="badge text-bg-primary">Year ${p.year}</span>
-              <span class="badge text-bg-light border">${p.type}</span>
+              <span class="badge bg-body-secondary text-body border">${p.type}</span>
             </div>
             <h3 class="h5 card-title">${p.title}</h3>
             <p class="card-text">${p.description}</p>
@@ -110,6 +110,29 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Keep the footer year current
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  // ===== Dark mode toggle =====
+  const themeBtn = document.getElementById("themeToggle");
+  const themeIcon = themeBtn.querySelector("i");
+
+  // Set the theme and make the button show what clicking it will do
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-bs-theme", theme);
+    const next = theme === "dark" ? "light" : "dark";
+    themeIcon.className = theme === "dark" ? "bi bi-sun-fill" : "bi bi-moon-stars-fill";
+    themeBtn.setAttribute("aria-label", `Switch to ${next} mode`);
+    themeBtn.title = `Switch to ${next} mode`;
+  }
+
+  // Match the button to whatever the <head> script already picked
+  applyTheme(document.documentElement.getAttribute("data-bs-theme"));
+
+  themeBtn.addEventListener("click", function () {
+    const current = document.documentElement.getAttribute("data-bs-theme");
+    const newTheme = current === "dark" ? "light" : "dark";
+    applyTheme(newTheme);
+    localStorage.setItem("theme", newTheme); // remember it for next visit
+  });
 
 
   // ---------- Contact form (JS feature #2) ----------
