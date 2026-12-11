@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Components & Features | Hassan Huss Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <main class="container py-5">
+
+        <!-- Header -->
+        <header class="mb-5">
+            <a href="index.html" class="btn btn-outline-secondary btn-sm mb-4">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to portfolio
+            </a>
+            <h1 class="display-6 fw-bold">Components & Features</h1>
+            <p class="lead text-secondary mb-0">
+                Hassan Huss · CA2 Portfolio · Data Visualisation &amp; UX
+            </p>
+        </header>
+
+        <!-- Hosting -->
+        <section class="mb-5" aria-labelledby="hostingHeading">
+            <h2 id="hostingHeading" class="h4 mb-3">Hosting</h2>
+            <ul class="list-group">
+                <li class="list-group-item">
+                    <strong>Live site:</strong>
+                    <a href="https://hassaneraghubi.github.io/portfolio/">https://hassaneraghubi.github.io/portfolio/</a>
+                </li>
+                <li class="list-group-item">
+                    <strong>Repository:</strong>
+                    <a href="https://github.com/HassanEraghubi/portfolio">https://github.com/HassanEraghubi/portfolio</a>
+                </li>
+                <li class="list-group-item">
+                    <strong>Hosted with:</strong> GitHub Pages (deployed from the <code>main</code> branch, root folder)
+                </li>
+                <li class="list-group-item">
+                    <strong>Built with:</strong> Bootstrap 5.3.8 and Bootstrap Icons 1.11.3 (via the jsDelivr CDN),
+                    my own CSS in <code>css/style.css</code> and my own JavaScript in <code>js/script.js</code>.
+                    No template was used.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Bootstrap components -->
+        <section class="mb-5" aria-labelledby="componentsHeading">
+            <h2 id="componentsHeading" class="h4 mb-3">Bootstrap components used</h2>
+            <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col">Component</th>
+                            <th scope="col">Where</th>
+                            <th scope="col">Why I used it</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Grid (<code>container</code>, <code>row</code>, <code>col-*</code>, <code>g-*</code>)</td>
+                            <td>Every section</td>
+                            <td>Responsive layout: columns side by side on desktop, stacked on phones.</td>
+                        </tr>
+                        <tr>
+                            <td>Navbar + Collapse</td>
+                            <td>Top of the page</td>
+                            <td>Sticky navigation that collapses into a ☰ menu below 992px.</td>
+                        </tr>
+                        <tr>
+                            <td>Scrollspy</td>
+                            <td><code>&lt;body&gt;</code> / navbar</td>
+                            <td>Highlights the nav link for the section on screen (visibility of system status).</td>
+                        </tr>
+                        <tr>
+                            <td>Buttons</td>
+                            <td>Hero, Projects, Skills, Contact, Footer</td>
+                            <td>One solid primary action with outline secondary actions (clear primary actions).</td>
+                        </tr>
+                        <tr>
+                            <td>Button group</td>
+                            <td>Projects – year filter</td>
+                            <td>Groups the All / 4th / 3rd / 2nd year filters as one control.</td>
+                        </tr>
+                        <tr>
+                            <td>Input group</td>
+                            <td>Projects – search box</td>
+                            <td>Joins the search icon to the input.</td>
+                        </tr>
+                        <tr>
+                            <td>Cards</td>
+                            <td>About, Education, Projects, Skills, Contact, Hobbies</td>
+                            <td>Consistent containers for related content (similarity, proximity).</td>
+                        </tr>
+                        <tr>
+                            <td>List group</td>
+                            <td>About facts, Certifications, Achievements, Contact details</td>
+                            <td>Short scannable lists.</td>
+                        </tr>
+                        <tr>
+                            <td>Badges</td>
+                            <td>GPA, module grades, project years and tech, job dates, skills</td>
+                            <td>Small labels that are quick to scan.</td>
+                        </tr>
+                        <tr>
+                            <td>Accordion</td>
+                            <td>Education</td>
+                            <td>Module grades and final-year project one click away (progressive disclosure).</td>
+                        </tr>
+                        <tr>
+                            <td>Table (<code>table-hover</code>)</td>
+                            <td>Education – module grades</td>
+                            <td>Tabular data, row highlights on hover.</td>
+                        </tr>
+                        <tr>
+                            <td>Modal</td>
+                            <td>Contact – "View contact info" button</td>
+                            <td>Required by the brief; shows contact details without leaving the page.</td>
+                        </tr>
+                        <tr>
+                            <td>Close button</td>
+                            <td>Modal header</td>
+                            <td>Standard ✕ to close the modal (user control and freedom).</td>
+                        </tr>
+                        <tr>
+                            <td>Forms + validation styles (<code>form-control</code>, <code>form-select</code>,
+                                <code>is-invalid</code>, <code>invalid-feedback</code>)</td>
+                            <td>Contact form</td>
+                            <td>Styled inputs and inline error messages.</td>
+                        </tr>
+                        <tr>
+                            <td>Alert</td>
+                            <td>Contact form – success message</td>
+                            <td>Clear success state after submitting.</td>
+                        </tr>
+                        <tr>
+                            <td>Spinner</td>
+                            <td>Contact form – Send button</td>
+                            <td>Loading state while the message "sends".</td>
+                        </tr>
+                        <tr>
+                            <td>Colour modes (<code>data-bs-theme</code>)</td>
+                            <td>Whole page (dark mode toggle), footer</td>
+                            <td>Bootstrap restyles everything for light or dark from one attribute.</td>
+                        </tr>
+                        <tr>
+                            <td>Bootstrap Icons</td>
+                            <td>Throughout</td>
+                            <td>Familiar icons that support the text (marked <code>aria-hidden</code>).</td>
+                        </tr>
+                        <tr>
+                            <td>Utilities</td>
+                            <td>Throughout</td>
+                            <td>Spacing, flex, <code>sticky-top</code>, <code>min-vh-100</code>, <code>img-fluid</code>,
+                                <code>rounded-circle</code>, <code>shadow</code>, <code>visually-hidden</code>,
+                                <code>bg-body-tertiary</code>, <code>d-none</code>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-secondary small">
+                Bootstrap's own JavaScript runs the navbar collapse, scrollspy, accordion and modal. I didn't write
+                code for those; I only set the <code>data-bs-*</code> attributes.
+            </p>
+        </section>
+
+        <!-- My JavaScript -->
+        <section class="mb-5" aria-labelledby="jsHeading">
+            <h2 id="jsHeading" class="h4 mb-3">My JavaScript features (<code>js/script.js</code>)</h2>
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="h5 card-title">1. Project gallery with filter and search
+                                <span class="badge text-bg-primary">Dynamic content</span></h3>
+                            <ul class="mb-0">
+                                <li>Projects are stored in a JavaScript array and the cards are built from it.</li>
+                                <li>Year filter buttons and a live search work together.</li>
+                                <li>Search ignores capitals and extra spaces (forgiving format).</li>
+                                <li>A live count ("Showing 2 of 4 projects") is read out by screen readers.</li>
+                                <li>An empty state with a reset button appears when nothing matches.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="h5 card-title">2. Contact form validation
+                                <span class="badge text-bg-primary">Dynamic content</span></h3>
+                            <ul class="mb-0">
+                                <li>Each field is checked when you leave it, and errors clear as soon as they're fixed.</li>
+                                <li>Live character counter on the message.</li>
+                                <li>On submit, focus moves to the first invalid field.</li>
+                                <li>Loading state (spinner, disabled button) then a personalised success message.</li>
+                                <li>Front-end demo: GitHub Pages has no server, so nothing is actually sent.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="h5 card-title">3. Dark mode toggle</h3>
+                            <ul class="mb-0">
+                                <li>Follows the visitor's system setting by default.</li>
+                                <li>Remembers their choice with <code>localStorage</code>.</li>
+                                <li>Applied in the <code>&lt;head&gt;</code> so there's no white flash on load.</li>
+                                <li>Icon and screen-reader label update to say what the button will do.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="h5 card-title">4. Smaller touches</h3>
+                            <ul class="mb-0">
+                                <li>Copy email to clipboard in the modal, with "Copied!" feedback.</li>
+                                <li>Footer year updates automatically.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Design principles -->
+        <section class="mb-5" aria-labelledby="designHeading">
+            <h2 id="designHeading" class="h4 mb-3">Design principles applied</h2>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col">Principle</th>
+                            <th scope="col">Where</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Focal point, visual hierarchy</td><td>Hero: large name, one solid button</td></tr>
+                        <tr><td>Proximity, similarity</td><td>Grouped skill badges, identical project and hobby cards</td></tr>
+                        <tr><td>Continuity</td><td>Experience timeline line</td></tr>
+                        <tr><td>Figure/ground</td><td>Alternating section backgrounds, dark footer</td></tr>
+                        <tr><td>Progressive disclosure</td><td>Education accordion, contact modal</td></tr>
+                        <tr><td>Visibility of system status</td><td>Scrollspy, project count, spinner, success alert</td></tr>
+                        <tr><td>Error prevention and recovery</td><td>Form input types, dropdown, inline errors, focus on first error</td></tr>
+                        <tr><td>Forgiving format, empty state</td><td>Project search</td></tr>
+                        <tr><td>Accessibility (WCAG)</td><td>One <code>h1</code>, labels, <code>aria-live</code>, visible focus, reduced-motion support, grades written as well as coloured</td></tr>
+                        <tr><td>Responsive design</td><td>Tested at phone, tablet and desktop widths</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Not used -->
+        <section class="mb-5" aria-labelledby="notUsedHeading">
+            <h2 id="notUsedHeading" class="h4 mb-3">Patterns I chose not to use</h2>
+            <ul class="list-group">
+                <li class="list-group-item"><strong>Carousel:</strong> it hides most of the content and moves on
+                    its own, so I used a filterable grid of project cards instead.</li>
+                <li class="list-group-item"><strong>Breadcrumbs:</strong> it's a one-page site, so the sticky navbar
+                    with scrollspy shows where you are.</li>
+                <li class="list-group-item"><strong>Steps left:</strong> the contact form is one short step.</li>
+                <li class="list-group-item"><strong>Account registration / subscription plans:</strong> there are no
+                    accounts or products on a portfolio.</li>
+                <li class="list-group-item"><strong>Skill percentage bars:</strong> the numbers wouldn't mean
+                    anything, so skills are grouped badges.</li>
+            </ul>
+        </section>
+
+        <!-- Testing: fill in after steps 19 and 20 -->
+
+    </main>
+</body>
+
+</html>
