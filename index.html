@@ -23,6 +23,7 @@
 </head>
 
 <body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="80">
+    <a href="#main" class="visually-hidden-focusable d-block p-2 text-center">Skip to main content</a>
     <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top" aria-label="Main navigation">
         <div class="container">
             <a class="navbar-brand" href="#home">Hassan Huss</a>
@@ -49,15 +50,15 @@
         </div>
     </nav>
 
-    <main>
+    <main id="main">
 
         <section id="home" class="py-5 min-vh-100 d-flex align-items-center">
             <div class="container">
-                <div class="row align-items-center g-5">
+                <div class="row align-items-center g-4 g-lg-5">
 
                     <!-- Text column -->
                     <div class="col-lg-7">
-                        <p class="text-uppercase text-secondary fw-semibold mb-2">Hello, I'm</p>
+                        <p class="text-uppercase text-body-secondary fw-semibold mb-2">Hello, I'm</p>
                         <h1 class="display-4 fw-bold">Hassan Huss</h1>
                         <p class="lead fs-3 mb-3">Software Developer</p>
                         <p class="mb-4">
@@ -85,7 +86,7 @@
         <section id="about" class="py-5 bg-body-tertiary">
             <div class="container">
                 <h2 class="mb-4">About Me</h2>
-                <div class="row g-5">
+                <div class="row g-4 g-lg-5">
 
                     <!-- Bio -->
                     <div class="col-lg-7">
@@ -136,7 +137,7 @@
                         <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
                             <div>
                                 <h3 class="h5 mb-1">BSc (Hons) Computing with Software Development</h3>
-                                <p class="text-secondary mb-0">TU Dublin · 2022 – 2027</p>
+                                <p class="text-body-secondary mb-0">TU Dublin · 2022 – 2027</p>
                             </div>
                             <span class="badge text-bg-primary fs-6">GPA 3.1</span>
                         </div>
@@ -210,7 +211,7 @@
         <section id="projects" class="py-5 bg-body-tertiary">
             <div class="container">
                 <h2 class="mb-2">Projects</h2>
-                <p class="text-secondary mb-4">Filter by year to see how my work has developed.</p>
+                <p class="text-body-secondary mb-4">Filter by year to see how my work has developed.</p>
 
                 <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
                     <div class="btn-group flex-wrap" role="group" aria-label="Filter projects by year">
@@ -228,15 +229,15 @@
                         <input type="search" class="form-control" id="projectSearch"
                             placeholder="Search, e.g. python, azure" autocomplete="off">
                     </div>
-                    <p id="projectCount" class="mb-0 text-secondary" role="status" aria-live="polite"></p>
+                    <p id="projectCount" class="mb-0 text-body-secondary" role="status" aria-live="polite"></p>
                 </div>
 
                 <div class="row g-4" id="projectGrid"></div>
 
                 <div id="noProjects" class="text-center py-5 d-none">
-                    <i class="bi bi-search fs-1 text-secondary" aria-hidden="true"></i>
+                    <i class="bi bi-search fs-1 text-body-secondary" aria-hidden="true"></i>
                     <p class="lead mt-3 mb-1">No projects match "<span id="noProjectsTerm"></span>"</p>
-                    <p class="text-secondary">Try a technology like Python, C# or Azure, or show everything.</p>
+                    <p class="text-body-secondary">Try a technology like Python, C# or Azure, or show everything.</p>
                     <button type="button" class="btn btn-primary" id="clearFilters">Show all projects</button>
                 </div>
             </div>
@@ -253,7 +254,7 @@
                             <h3 class="h5 mb-0">Sales Assistant · Dunnes Stores</h3>
                             <span class="badge bg-body-secondary text-body border">Sep 2025 – Present</span>
                         </div>
-                        <p class="text-secondary small mb-1">Dublin</p>
+                        <p class="text-body-secondary small mb-1">Dublin</p>
                         <p class="mb-0">Deliveries, stock control and customer service alongside full-time study. I also
                             train new staff.</p>
                     </li>
@@ -263,7 +264,7 @@
                             <h3 class="h5 mb-0">Slot Machine Attendant · JackPotts Casino</h3>
                             <span class="badge bg-body-secondary text-body border">Feb 2024 – Jan 2025</span>
                         </div>
-                        <p class="text-secondary small mb-1">Dublin</p>
+                        <p class="text-body-secondary small mb-1">Dublin</p>
                         <p class="mb-0">Handled over €20,000 in daily cash transactions with zero discrepancies and
                             troubleshot machine faults to reduce downtime.</p>
                     </li>
@@ -273,7 +274,7 @@
                             <h3 class="h5 mb-0">Sales Representative · Centra</h3>
                             <span class="badge bg-body-secondary text-body border">Jun 2023 – Oct 2023</span>
                         </div>
-                        <p class="text-secondary small mb-0">Dublin</p>
+                        <p class="text-body-secondary small mb-0">Dublin</p>
                     </li>
 
                     <li class="timeline-item mb-4">
@@ -281,7 +282,7 @@
                             <h3 class="h5 mb-0">Sales Representative · Virgin Media</h3>
                             <span class="badge bg-body-secondary text-body border">Jun 2022 – Oct 2022</span>
                         </div>
-                        <p class="text-secondary small mb-1">Dublin</p>
+                        <p class="text-body-secondary small mb-1">Dublin</p>
                         <p class="mb-0">Exceeded monthly broadband and mobile sales targets, helping the store rank 2nd
                             nationally in Ireland.</p>
                     </li>
@@ -291,7 +292,7 @@
                             <h3 class="h5 mb-0">Sales Assistant · Dealz</h3>
                             <span class="badge bg-body-secondary text-body border">2018 – 2019 · 2020 – 2022</span>
                         </div>
-                        <p class="text-secondary small mb-1">Dublin</p>
+                        <p class="text-body-secondary small mb-1">Dublin</p>
                         <p class="mb-0">Rehired for a second stint. Customer service, stock and training new starters;
                             awarded Employee of the Month.</p>
                     </li>
@@ -310,7 +311,7 @@
                     <div class="col-sm-6 col-lg-3">
                         <div class="card h-100 shadow-sm">
                             <div class="card-body">
-                                <h3 class="h6 text-uppercase text-secondary mb-3"><i class="bi bi-code-slash me-2"
+                                <h3 class="h6 text-uppercase text-body-secondary mb-3"><i class="bi bi-code-slash me-2"
                                         aria-hidden="true"></i>Languages</h3>
                                 <div class="d-flex flex-wrap gap-2">
                                     <span class="badge rounded-pill text-bg-primary">C#</span>
@@ -327,7 +328,7 @@
                     <div class="col-sm-6 col-lg-3">
                         <div class="card h-100 shadow-sm">
                             <div class="card-body">
-                                <h3 class="h6 text-uppercase text-secondary mb-3"><i class="bi bi-boxes me-2"
+                                <h3 class="h6 text-uppercase text-body-secondary mb-3"><i class="bi bi-boxes me-2"
                                         aria-hidden="true"></i>Frameworks</h3>
                                 <div class="d-flex flex-wrap gap-2">
                                     <span class="badge rounded-pill text-bg-primary">FastAPI</span>
@@ -344,7 +345,7 @@
                     <div class="col-sm-6 col-lg-3">
                         <div class="card h-100 shadow-sm">
                             <div class="card-body">
-                                <h3 class="h6 text-uppercase text-secondary mb-3"><i class="bi bi-cloud me-2"
+                                <h3 class="h6 text-uppercase text-body-secondary mb-3"><i class="bi bi-cloud me-2"
                                         aria-hidden="true"></i>Cloud &amp; DevOps</h3>
                                 <div class="d-flex flex-wrap gap-2">
                                     <span class="badge rounded-pill text-bg-primary">Azure</span>
@@ -360,7 +361,7 @@
                     <div class="col-sm-6 col-lg-3">
                         <div class="card h-100 shadow-sm">
                             <div class="card-body">
-                                <h3 class="h6 text-uppercase text-secondary mb-3"><i class="bi bi-database me-2"
+                                <h3 class="h6 text-uppercase text-body-secondary mb-3"><i class="bi bi-database me-2"
                                         aria-hidden="true"></i>Databases</h3>
                                 <div class="d-flex flex-wrap gap-2">
                                     <span class="badge rounded-pill text-bg-primary">Oracle SQL</span>
@@ -411,10 +412,10 @@
         <section id="contact" class="py-5">
             <div class="container">
                 <h2 class="mb-2">Contact</h2>
-                <p class="text-secondary mb-4">Open to graduate software roles. The quickest way to reach me is email.
+                <p class="text-body-secondary mb-4">Open to graduate software roles. The quickest way to reach me is email.
                 </p>
 
-                <div class="row g-5">
+                <div class="row g-4 g-lg-5">
 
                     <!-- Contact details -->
                     <aside class="col-lg-5">
@@ -422,14 +423,14 @@
                             <li class="list-group-item d-flex align-items-center gap-3">
                                 <i class="bi bi-envelope fs-4 text-primary" aria-hidden="true"></i>
                                 <div>
-                                    <div class="small text-secondary">Email</div>
+                                    <div class="small text-body-secondary">Email</div>
                                     <a href="mailto:hassanhuss25@gmail.com">hassanhuss25@gmail.com</a>
                                 </div>
                             </li>
                             <li class="list-group-item d-flex align-items-center gap-3">
                                 <i class="bi bi-linkedin fs-4 text-primary" aria-hidden="true"></i>
                                 <div>
-                                    <div class="small text-secondary">LinkedIn</div>
+                                    <div class="small text-body-secondary">LinkedIn</div>
                                     <a href="https://www.linkedin.com/in/hassanhusstud/" target="_blank"
                                         rel="noopener">linkedin.com/in/hassanhusstud</a>
                                 </div>
@@ -437,7 +438,7 @@
                             <li class="list-group-item d-flex align-items-center gap-3">
                                 <i class="bi bi-github fs-4 text-primary" aria-hidden="true"></i>
                                 <div>
-                                    <div class="small text-secondary">GitHub</div>
+                                    <div class="small text-body-secondary">GitHub</div>
                                     <a href="https://github.com/HassanEraghubi" target="_blank"
                                         rel="noopener">github.com/HassanEraghubi</a>
                                 </div>
@@ -445,7 +446,7 @@
                             <li class="list-group-item d-flex align-items-center gap-3">
                                 <i class="bi bi-geo-alt fs-4 text-primary" aria-hidden="true"></i>
                                 <div>
-                                    <div class="small text-secondary">Location</div>
+                                    <div class="small text-body-secondary">Location</div>
                                     Dublin, Ireland
                                 </div>
                             </li>
@@ -462,14 +463,14 @@
                         <div class="card shadow-sm">
                             <div class="card-body p-4">
                                 <h3 class="h5 mb-1">Send a message</h3>
-                                <p class="small text-secondary mb-4">Fields marked <span class="text-danger">*</span>
+                                <p class="small text-body-secondary mb-4">Fields marked <span class="text-danger-emphasis">*</span>
                                     are required.</p>
 
                                 <form id="contactForm" novalidate>
                                     <div class="row g-3">
 
                                         <div class="col-md-6">
-                                            <label for="fullName" class="form-label">Full name <span class="text-danger"
+                                            <label for="fullName" class="form-label">Full name <span class="text-danger-emphasis"
                                                     aria-hidden="true">*</span></label>
                                             <input type="text" class="form-control" id="fullName" name="fullName"
                                                 autocomplete="name" minlength="2" required>
@@ -478,7 +479,7 @@
                                         </div>
 
                                         <div class="col-md-6">
-                                            <label for="email" class="form-label">Email <span class="text-danger"
+                                            <label for="email" class="form-label">Email <span class="text-danger-emphasis"
                                                     aria-hidden="true">*</span></label>
                                             <input type="email" class="form-control" id="email" name="email"
                                                 autocomplete="email" placeholder="name@example.com" required>
@@ -488,7 +489,7 @@
 
                                         <div class="col-12">
                                             <label for="subject" class="form-label">What's it about? <span
-                                                    class="text-danger" aria-hidden="true">*</span></label>
+                                                    class="text-danger-emphasis" aria-hidden="true">*</span></label>
                                             <select class="form-select" id="subject" name="subject" required>
                                                 <option value="" selected disabled>Choose a topic...</option>
                                                 <option>Job opportunity</option>
@@ -499,14 +500,14 @@
                                         </div>
 
                                         <div class="col-12">
-                                            <label for="message" class="form-label">Message <span class="text-danger"
+                                            <label for="message" class="form-label">Message <span class="text-danger-emphasis"
                                                     aria-hidden="true">*</span></label>
                                             <textarea class="form-control" id="message" name="message" rows="5"
                                                 minlength="20" maxlength="500" required
                                                 aria-describedby="charCount"></textarea>
                                             <div class="d-flex justify-content-between">
                                                 <div class="invalid-feedback">Please write at least 20 characters.</div>
-                                                <small id="charCount" class="text-secondary ms-auto mt-1">0 /
+                                                <small id="charCount" class="text-body-secondary ms-auto mt-1">0 /
                                                     500</small>
                                             </div>
                                         </div>
@@ -532,7 +533,7 @@
         <section id="hobbies" class="py-5 bg-body-tertiary">
             <div class="container">
                 <h2 class="mb-2">Hobbies &amp; Interests</h2>
-                <p class="text-secondary mb-4">What I do when I'm not coding.</p>
+                <p class="text-body-secondary mb-4">What I do when I'm not coding.</p>
 
                 <div class="row g-4">
 

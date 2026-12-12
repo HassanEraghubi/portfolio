@@ -70,8 +70,8 @@ document.addEventListener("DOMContentLoaded", function () {
               ${p.tech.map(t => `<span class="badge rounded-pill text-bg-secondary">${t}</span>`).join("")}
             </div>
             ${p.link
-              ? `<a class="btn btn-outline-primary mt-auto align-self-start" href="${p.link}" target="_blank" rel="noopener">View live site</a>`
-              : `<p class="text-secondary small mt-auto mb-0">No public link</p>`}
+              ? `<a class="btn btn-outline-primary mt-auto align-self-start" href="${p.link}" target="_blank" rel="noopener">View live site<span class="visually-hidden">: ${p.title} (opens in a new tab)</span></a>`
+              : `<p class="text-body-secondary small mt-auto mb-0">No public link</p>`}
           </div>
         </article>
       </div>
