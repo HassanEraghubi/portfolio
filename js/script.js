@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", function () {
               ${p.tech.map(t => `<span class="badge rounded-pill text-bg-secondary">${t}</span>`).join("")}
             </div>
             ${p.link
-              ? `<a class="btn btn-outline-primary mt-auto align-self-start" href="${p.link}" target="_blank" rel="noopener">View live site<span class="visually-hidden">: ${p.title} (opens in a new tab)</span></a>`
+              ? `<a class="btn btn-outline-primary mt-auto align-self-start" href="${p.link}" target="_blank" rel="noopener">View live site <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i><span class="visually-hidden">: ${p.title} (opens in a new tab)</span></a>`
               : `<p class="text-body-secondary small mt-auto mb-0">No public link</p>`}
           </div>
         </article>
@@ -132,6 +132,22 @@ document.addEventListener("DOMContentLoaded", function () {
     const newTheme = current === "dark" ? "light" : "dark";
     applyTheme(newTheme);
     localStorage.setItem("theme", newTheme); // remember it for next visit
+  });
+
+  // ===== Close the mobile menu after tapping a link =====
+  const navMenu = document.getElementById("mainNav");
+  document.querySelectorAll("#mainNav .nav-link").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      if (!navMenu.classList.contains("show")) return; // desktop: normal jump
+
+      event.preventDefault(); // wait until the menu has closed
+      navMenu.addEventListener("hidden.bs.collapse", function () {
+        document.querySelector(link.hash).scrollIntoView();
+        history.pushState(null, "", link.hash); // keep the #section in the URL
+      }, { once: true });
+
+      bootstrap.Collapse.getOrCreateInstance(navMenu).hide();
+    });
   });
 
 
@@ -207,11 +223,17 @@ document.addEventListener("DOMContentLoaded", function () {
   // ---------- Copy email button in the modal ----------
   const copyBtn = document.getElementById("copyEmail");
   copyBtn.addEventListener("click", function () {
-    navigator.clipboard.writeText("hassanhuss25@gmail.com").then(function () {
-      copyBtn.textContent = "Copied!";
-      setTimeout(function () {
-        copyBtn.innerHTML = '<i class="bi bi-clipboard me-1" aria-hidden="true"></i>Copy';
-      }, 2000);
-    });
+    navigator.clipboard.writeText("hassanhuss25@gmail.com")
+      .then(function () {
+        copyBtn.textContent = "Copied!";
+      })
+      .catch(function () {
+        copyBtn.textContent = "Couldn't copy";
+      })
+      .finally(function () {
+        setTimeout(function () {
+          copyBtn.innerHTML = '<i class="bi bi-clipboard me-1" aria-hidden="true"></i>Copy';
+        }, 2000);
+      });
   });
 });

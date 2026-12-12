@@ -358,7 +358,15 @@
                             <td>Switched to the theme-aware <code>text-body-secondary</code> and set outline button
                                 colours per theme. All text now passes in both themes.</td>
                         </tr>
-                        <!-- Usability test (step 19) rows go here -->
+                        <tr>
+                            <td>Heuristic evaluation (Nielsen's 10 heuristics)</td>
+                            <td>On phones the menu stayed open after tapping a link and covered the section (user
+                                control and freedom). Copying the email failed silently if the browser blocked it
+                                (visibility of system status, error recovery). "View live site" opened a new tab with
+                                no icon, while the Credly button had one (consistency).</td>
+                            <td>The menu now closes before scrolling to the section. The copy button says "Couldn't
+                                copy" if it fails. Added the external-link icon to "View live site".</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
