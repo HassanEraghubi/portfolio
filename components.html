@@ -42,9 +42,9 @@
                     <strong>Hosted with:</strong> GitHub Pages (deployed from the <code>main</code> branch, root folder)
                 </li>
                 <li class="list-group-item">
-                    <strong>Built with:</strong> Bootstrap 5.3.8 and Bootstrap Icons 1.11.3 (via the jsDelivr CDN),
+                    <strong>Built with:</strong> Bootstrap 5.3.8 and Bootstrap Icons 1.11.3,
                     my own CSS in <code>css/style.css</code> and my own JavaScript in <code>js/script.js</code>.
-                    No template was used.
+                    No template.
                 </li>
             </ul>
         </section>
@@ -66,42 +66,42 @@
                             <td>Grid (<code>container</code>, <code>row</code>, <code>col-*</code>, <code>g-*</code>)
                             </td>
                             <td>Every section</td>
-                            <td>Responsive layout: columns side by side on desktop, stacked on phones.</td>
+                            <td>Layout changes to different screen sizes.</td>
                         </tr>
                         <tr>
                             <td>Navbar + Collapse</td>
                             <td>Top of the page</td>
-                            <td>Sticky navigation that collapses into a ☰ menu below 992px.</td>
+                            <td>Sticky nav so stays at top, navbar toggler when screen size smaller.</td>
                         </tr>
                         <tr>
                             <td>Scrollspy</td>
                             <td><code>&lt;body&gt;</code> / navbar</td>
-                            <td>Highlights the nav link for the section on screen (visibility of system status).</td>
+                            <td>Highlights the nav link for the section on screen(visibility of system status)".</td>
                         </tr>
                         <tr>
                             <td>Buttons</td>
                             <td>Hero, Projects, Skills, Contact, Footer</td>
-                            <td>One solid primary action with outline secondary actions (clear primary actions).</td>
+                            <td>One solid primary action with outline secondary actions(clear primary actions).</td>
                         </tr>
                         <tr>
                             <td>Button group</td>
                             <td>Projects – year filter</td>
-                            <td>Groups the All / 4th / 3rd / 2nd year filters as one control.</td>
+                            <td>Groups the All / 4th / 3rd / 2nd year filters as one bar.</td>
                         </tr>
                         <tr>
                             <td>Input group</td>
                             <td>Projects – search box</td>
-                            <td>Joins the search icon to the input.</td>
+                            <td>Puts icon in the search box.</td>
                         </tr>
                         <tr>
                             <td>Cards</td>
                             <td>About, Education, Projects, Skills, Contact, Hobbies</td>
-                            <td>Consistent containers for related content (similarity, proximity).</td>
+                            <td>Bordered boxes with padding, showing stuff is related.</td>
                         </tr>
                         <tr>
                             <td>List group</td>
                             <td>About facts, Certifications, Achievements, Contact details</td>
-                            <td>Short scannable lists.</td>
+                            <td>Clean stacked lists.</td>
                         </tr>
                         <tr>
                             <td>Badges</td>
@@ -111,22 +111,22 @@
                         <tr>
                             <td>Accordion</td>
                             <td>Education</td>
-                            <td>Module grades and final-year project one click away (progressive disclosure).</td>
+                            <td>Module grades and final-year project fold and unfold. Keep things tidy</td>
                         </tr>
                         <tr>
                             <td>Table (<code>table-hover</code>)</td>
                             <td>Education – module grades</td>
-                            <td>Tabular data, row highlights on hover.</td>
+                            <td>Rows highlights on hover.</td>
                         </tr>
                         <tr>
                             <td>Modal</td>
-                            <td>Contact – "View contact info" button</td>
-                            <td>Required by the brief; shows contact details without leaving the page.</td>
+                            <td>Contact – "Open contact card" button</td>
+                            <td>Shows contact details without leaving the page.</td>
                         </tr>
                         <tr>
                             <td>Close button</td>
                             <td>Modal header</td>
-                            <td>Standard ✕ to close the modal (user control and freedom).</td>
+                            <td>Standard ✕ to close the modal.(user control and freedom)</td>
                         </tr>
                         <tr>
                             <td>Forms + validation styles (<code>form-control</code>, <code>form-select</code>,
@@ -143,17 +143,17 @@
                         <tr>
                             <td>Spinner</td>
                             <td>Contact form – Send button</td>
-                            <td>Loading state while the message "sends".</td>
+                            <td>Loading state while the message sends.</td>
                         </tr>
                         <tr>
                             <td>Colour modes (<code>data-bs-theme</code>)</td>
                             <td>Whole page (dark mode toggle), footer</td>
-                            <td>Bootstrap restyles everything for light or dark from one attribute.</td>
+                            <td>Bootstrap restyles everything for light or dark.</td>
                         </tr>
                         <tr>
                             <td>Bootstrap Icons</td>
                             <td>Throughout</td>
-                            <td>Familiar icons that support the text (marked <code>aria-hidden</code>).</td>
+                            <td>Icon font, recognise things faster</td>
                         </tr>
                         <tr>
                             <td>Utilities</td>
@@ -304,7 +304,7 @@
             <h2 id="notUsedHeading" class="h4 mb-3">Patterns I chose not to use</h2>
             <ul class="list-group">
                 <li class="list-group-item"><strong>Carousel:</strong> it hides most of the content and moves on
-                    its own, so I used a filterable grid of project cards instead.</li>
+                    its own, so I used a grid of project cards instead.</li>
                 <li class="list-group-item"><strong>Breadcrumbs:</strong> it's a one-page site, so the sticky navbar
                     with scrollspy shows where you are.</li>
                 <li class="list-group-item"><strong>Steps left:</strong> the contact form is one short step.</li>
@@ -328,44 +328,49 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Responsive: 390px (phone)</td>
-                            <td>The page scrolled sideways by 12px. The <code>g-5</code> gutters were wider than the
-                                container's padding.</td>
-                            <td>Smaller gutters on phones: <code>g-4 g-lg-5</code>.</td>
+                            <td>Phone size (390px)</td>
+                            <td>The page could be dragged sideways a little, because some rows were slightly wider than
+                                the screen.</td>
+                            <td>Used smaller gaps between columns on phones (<code>g-4</code> instead of
+                                <code>g-5</code>).</td>
                         </tr>
                         <tr>
-                            <td>Responsive: 768px and 1440px</td>
-                            <td>No overflow. The navbar, cards and form reflow as expected.</td>
-                            <td>None needed.</td>
+                            <td>Tablet and desktop (768px, 1440px)</td>
+                            <td>Everything fitted and rearranged properly.</td>
+                            <td>Nothing needed.</td>
                         </tr>
                         <tr>
-                            <td>Keyboard only</td>
-                            <td>All controls reachable in a logical order with a visible focus ring. The modal keeps
-                                focus inside, closes with Esc and returns focus to its button. Submitting the form moves
-                                focus to the first error. But keyboard users had to Tab through 9 navbar items to reach
-                                the content.</td>
-                            <td>Added a "Skip to main content" link.</td>
+                            <td>Keyboard only (no mouse)</td>
+                            <td>Everything could be reached with the Tab key and you could always see what was
+                                selected. But you had to Tab through every menu link before reaching the page
+                                content.</td>
+                            <td>Added a "Skip to main content" link that appears when you press Tab.</td>
                         </tr>
                         <tr>
-                            <td>Link text (screen readers)</td>
-                            <td>Two links both said "View live site", with nothing to tell them apart.</td>
-                            <td>Added hidden text with the project name.</td>
+                            <td>Screen readers</td>
+                            <td>Two buttons both just said "View live site", so a screen reader user couldn't tell them
+                                apart.</td>
+                            <td>Added hidden text with the project name, e.g. "View live site: FX Compare".</td>
                         </tr>
                         <tr>
-                            <td>Colour contrast, WCAG AA (4.5:1), both themes</td>
-                            <td><code>text-secondary</code> is a fixed grey: 3.29:1 in dark mode, 4.45:1 on grey
-                                sections in light mode. Outline buttons fell to 2.96:1 in dark mode.</td>
-                            <td>Switched to the theme-aware <code>text-body-secondary</code> and set outline button
-                                colours per theme. All text now passes in both themes.</td>
+                            <td>Text contrast (WCAG)</td>
+                            <td>Some grey text and outline buttons were too faint to read easily, mainly in dark
+                                mode.</td>
+                            <td>Switched to Bootstrap colours that adjust for dark mode. All text now passes in both
+                                modes.</td>
                         </tr>
                         <tr>
-                            <td>Heuristic evaluation (Nielsen's 10 heuristics)</td>
-                            <td>On phones the menu stayed open after tapping a link and covered the section (user
-                                control and freedom). Copying the email failed silently if the browser blocked it
-                                (visibility of system status, error recovery). "View live site" opened a new tab with
-                                no icon, while the Credly button had one (consistency).</td>
-                            <td>The menu now closes before scrolling to the section. The copy button says "Couldn't
-                                copy" if it fails. Added the external-link icon to "View live site".</td>
+                            <td>Checked against Nielsen's 10 heuristics</td>
+                            <td>On smaller screens, the menu stayed open after tapping a link and covered the page.
+                                The copy email button did nothing if copying failed. "View live site" opened a new tab
+                                without the arrow icon the Credly button had.</td>
+                            <td>The menu now closes when you tap a link. The copy button says "Couldn't copy" if it
+                                fails. Added the arrow icon to "View live site".</td>
+                        </tr>
+                        <tr>
+                            <td>Code quality (CodeFactor.io)</td>
+                            <td>Grade A+, no issues.</td>
+                            <td>Nothing needed.</td>
                         </tr>
                     </tbody>
                 </table>
