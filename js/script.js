@@ -111,7 +111,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Keep the footer year current
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  // ===== Dark mode toggle =====
+  // Dark mode toggle
   const themeBtn = document.getElementById("themeToggle");
   const themeIcon = themeBtn.querySelector("i");
 
@@ -134,7 +134,7 @@ document.addEventListener("DOMContentLoaded", function () {
     localStorage.setItem("theme", newTheme); // remember it for next visit
   });
 
-  // ===== Close the mobile menu after tapping a link =====
+  // Close the mobile menu after tapping a link
   const navMenu = document.getElementById("mainNav");
   document.querySelectorAll("#mainNav .nav-link").forEach(function (link) {
     link.addEventListener("click", function (event) {
@@ -151,12 +151,13 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
 
-  // ---------- Contact form (JS feature #2) ----------
+  // Contact form
   const form = document.getElementById("contactForm");
   const fields = form.querySelectorAll("input, select, textarea");
   const message = document.getElementById("message");
   const charCount = document.getElementById("charCount");
   const success = document.getElementById("formSuccess");
+  const failure = document.getElementById("formError");
   const submitBtn = document.getElementById("submitBtn");
 
   // Show valid/invalid styling on one field
@@ -186,6 +187,7 @@ document.addEventListener("DOMContentLoaded", function () {
   form.addEventListener("submit", function (event) {
     event.preventDefault();          // stop the page reloading
     success.classList.add("d-none");
+    failure.classList.add("d-none");
 
     // Check every field, remember the first bad one
     let firstInvalid = null;
@@ -201,26 +203,44 @@ document.addEventListener("DOMContentLoaded", function () {
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Sending...';
 
-    // Simulated delay – a real site would send the data to a server here
-    setTimeout(function () {
-      const data = new FormData(form);
-      const firstName = String(data.get("fullName")).trim().split(" ")[0];
-      const subject = data.get("subject");
+    const data = new FormData(form);
+    const firstName = String(data.get("fullName")).trim().split(" ")[0];
+    const subject = data.get("subject");
 
-      success.textContent = `Thanks, ${firstName}! Your message about "${subject}" passed all checks. ` +
-        `This is a demo form so nothing was actually sent. Please email me at hassanhuss25@gmail.com and I'll reply within 2 working days.`;
-      success.classList.remove("d-none");
-      success.focus();
+    // Send the message to Formspree, which emails it to me
+    // (GitHub Pages has no server of its own)
+    fetch(form.action, {
+      method: "POST",
+      body: data,
+      headers: { Accept: "application/json" }
+    })
+      .then(function (response) {
+        if (!response.ok) throw new Error("Send failed");
 
-      form.reset();
-      fields.forEach(f => f.classList.remove("is-valid", "is-invalid"));
-      charCount.textContent = "0 / 500";
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Send message";
-    }, 1000);
+        // Success state
+        success.textContent = `Thanks, ${firstName}! Your message about "${subject}" has been sent. ` +
+          `I'll reply within 2 working days.`;
+        success.classList.remove("d-none");
+        success.focus();
+
+        form.reset();
+        fields.forEach(f => f.classList.remove("is-valid", "is-invalid"));
+        charCount.textContent = "0 / 500";
+      })
+      .catch(function () {
+        // Error state: keep what they typed so they can try again
+        failure.textContent = "Sorry, your message couldn't be sent. Please try again, " +
+          "or email me directly at hassanhuss25@gmail.com.";
+        failure.classList.remove("d-none");
+        failure.focus();
+      })
+      .finally(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send message";
+      });
   });
 
-  // ---------- Copy email button in the modal ----------
+  // Copy email button in the modal
   const copyBtn = document.getElementById("copyEmail");
   copyBtn.addEventListener("click", function () {
     navigator.clipboard.writeText("hassanhuss25@gmail.com")
